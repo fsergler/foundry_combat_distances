@@ -17,27 +17,6 @@ export function formatRingDistance(distance, units, locale) {
     return units ? `${formatted} ${units}` : formatted;
 }
 
-// Tabletop convention (5 ft = 1.5 m), so common ranges stay round numbers
-const METERS_PER_FOOT = 0.3;
-
-function normalizeUnit(units) {
-    const unit = (units ?? '').trim().toLowerCase().replace(/\.$/, '');
-    if (['ft', 'feet', 'foot', "'"].includes(unit)) return 'ft';
-    if (['m', 'meter', 'meters', 'metre', 'metres'].includes(unit)) return 'm';
-    return null;
-}
-
-// Convert a distance from scene units to the preferred display unit ('scene', 'ft' or 'm').
-// Scenes measured in anything other than feet or meters keep their own units.
-export function toDisplayUnits(distance, sceneUnits, displayUnits) {
-    const from = normalizeUnit(sceneUnits);
-    if (displayUnits === 'scene' || !from || from === displayUnits) return { distance, units: sceneUnits };
-    return {
-        distance: displayUnits === 'm' ? distance * METERS_PER_FOOT : distance / METERS_PER_FOOT,
-        units: displayUnits
-    };
-}
-
 // Given a cell's corner/vertex distances from the token center, return the
 // innermost configured band the cell falls in (or null). Bands must be
 // sorted ascending by distance.
@@ -99,8 +78,9 @@ export default {
 
             const label = document.createElement('span');
             label.classList.add('range-label');
-            const display = toDisplayUnits(rangeData.distance, canvas.scene?.grid?.units, game.settings.get(this.ID, 'displayUnits'));
-            const distanceLabel = formatRingDistance(display.distance, display.units, game.i18n.lang);
+            const displayUnits = game.settings.get(this.ID, 'displayUnits');
+            const units = displayUnits === 'scene' ? canvas.scene?.grid?.units : displayUnits;
+            const distanceLabel = formatRingDistance(rangeData.distance, units, game.i18n.lang);
             label.textContent = `${rangeData.label} (${distanceLabel})`;
             ring.appendChild(label);
 

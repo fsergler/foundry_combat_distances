@@ -67,7 +67,7 @@ export default {
 
         game.settings.register(this.ID, 'displayUnits', {
             name: 'Distance Units',
-            hint: 'Units shown on the ring labels. Feet and meters are converted from the scene\'s units (5 ft = 1.5 m). Ring distances are still entered in scene units.',
+            hint: 'Unit shown after the distance on ring labels. Only the label changes; distances are not converted.',
             scope: 'client',
             config: true,
             type: String,

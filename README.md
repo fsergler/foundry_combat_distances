@@ -32,7 +32,7 @@ Foundry VTT module that displays configurable combat distance rings around token
 2. Add, remove, or edit rings directly on the settings page
 3. Each ring has a label, distance (in scene units), and color
 4. **Grid Cell Shading** can be set to *None*, *Full cells only*, or *Include partial cells*
-5. **Distance Units** sets the units on ring labels: *Scene units*, *Feet* or *Meters*. Feet and meters are converted from the scene's units (5 ft = 1.5 m)
+5. **Distance Units** sets the unit shown on ring labels: *Scene units*, *Feet (ft)* or *Meters (m)*. Distances are not converted
 
 ### GM: pushing settings to players
 
