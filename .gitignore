@@ -8,3 +8,6 @@ Thumbs.db
 
 # Release artifacts
 *.zip
+
+# Scratch files
+tmp/

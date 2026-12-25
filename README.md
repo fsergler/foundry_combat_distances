@@ -2,6 +2,13 @@
 
 Foundry VTT module that displays configurable combat distance rings around tokens for easy distance measurement during combat.
 
+## Compatibility
+
+| Foundry VTT | Module version | Branch |
+|---|---|---|
+| v14 | 2.x | `v14` |
+| v13 | 1.3.0 (no longer updated) | `main` |
+
 ## Features
 
 - Toggle button on the token HUD for showing/hiding combat distance rings

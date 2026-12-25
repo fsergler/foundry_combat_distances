@@ -1,6 +1,6 @@
 export default {
     onRenderSettingsConfig(_app, html) {
-        const root = html instanceof HTMLElement ? html : html[0];
+        const root = html;
         // Target the right-panel content section, not the left-panel nav item
         const moduleSection = root?.querySelector(`section[data-tab="${this.ID}"]`)
                            ?? root?.querySelector(`.tab[data-tab="${this.ID}"]`);
@@ -35,12 +35,11 @@ export default {
 
         moduleSection.querySelector('#cd-reset-defaults').addEventListener('click', async (e) => {
             e.preventDefault();
-            const confirmed = await foundry.applications.api.Dialog.confirm({
-                title: 'Reset Combat Distances',
+            const confirmed = await foundry.applications.api.DialogV2.confirm({
+                window: { title: 'Reset Combat Distances' },
                 content: '<p>Reset all rings to default values? This cannot be undone.</p>',
-                yes: { label: 'Yes', callback: () => true },
-                no: { label: 'No', callback: () => false },
-                default: 'no'
+                yes: { label: 'Yes' },
+                no: { label: 'No', default: true }
             });
             if (!confirmed) return;
             const list = moduleSection.querySelector('#combat-distances-list');

@@ -1,13 +1,3 @@
-#combat-distances-container {
-    position: absolute;
-    pointer-events: none;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 100;
-}
-
 .range-fill-cell {
     position: absolute;
     pointer-events: none;
@@ -19,26 +9,6 @@
     border-radius: 50%;
     pointer-events: none;
     transform: translate(-50%, -50%);
-}
-
-.range-ring.close {
-    border-color: rgba(0, 255, 0, 0.5);
-}
-
-.range-ring.short {
-    border-color: rgba(144, 238, 144, 0.5);
-}
-
-.range-ring.medium {
-    border-color: rgba(255, 255, 0, 0.5);
-}
-
-.range-ring.long {
-    border-color: rgba(255, 165, 0, 0.5);
-}
-
-.range-ring.extreme {
-    border-color: rgba(255, 0, 0, 0.5);
 }
 
 .range-ring.ring1 {
@@ -77,95 +47,6 @@
 
 .control-icon[title="Toggle Combat Distances"]:hover {
     border: 1px solid #fff;
-}
-
-/* Configuration Form Styles */
-#combat-distances-config {
-    min-height: 200px;
-    max-height: 80vh;  /* Maximum 80% of viewport height */
-    display: flex;
-    flex-direction: column;
-}
-
-#combat-distances-config .window-content {
-    padding: 10px;
-}
-
-#combat-distances-config form {
-    /* Use a simple flexbox layout for the form. */
-    display: flex;
-    flex-direction: column;
-    height: 100%; /* Ensure the form takes up the full height of the window content. */
-}
-
-#combat-distances-config #combat-distances-list {
-    /* This makes the list expand to fill available space and scroll. */
-    flex: 1;
-    overflow-y: auto;
-    padding-right: 5px; /* Space for scrollbar */
-    margin-bottom: 10px;
-}
-
-#combat-distances-config .form-footer {
-    /* The footer will now stay at the bottom without complex grid/flex properties. */
-    padding-top: 10px;
-    border-top: 1px solid var(--color-border-light-primary);
-    display: flex;
-    gap: 5px;
-}
-
-#combat-distances-config .form-group {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 5px;
-    border: 1px solid var(--color-border-light-tertiary);
-    padding: 5px;
-    border-radius: 3px;
-}
-
-#combat-distances-config .form-fields {
-    display: flex;
-    flex-direction: column; /* Stack children vertically */
-    align-items: stretch; /* Make children fill the width */
-    gap: 5px;
-}
-
-.form-fields-row {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 5px;
-}
-
-.form-fields-inline {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 5px;
-}
-
-#combat-distances-config .form-fields input[type="text"],
-#combat-distances-config .form-fields input[type="number"] {
-    width: 100%;
-}
-
-#combat-distances-config .form-fields-row input[type="text"] {
-    flex: 3; /* Give more space to the label */
-}
-
-#combat-distances-config .form-fields-row input[type="number"] {
-    flex: 2; /* Give less space to the distance */
-}
-
-#combat-distances-config .form-fields-inline input[type="color"] {
-    flex: 0 1 50px;
-    min-width: 50px;
-    height: 28px;
-    padding: 0 2px;
-}
-
-#combat-distances-config .form-fields-inline .remove-ring {
-    flex: 0 0 auto;
 }
 
 /* Label Styles */

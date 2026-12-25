@@ -1,15 +1,13 @@
 # scripts/CLAUDE.md
 
 ## combat-distances.js
+Entry point. Merges the other four files' method objects onto the `CombatDistances` class and wires up `Hooks`.
 
-Single file with two classes:
+## rings.js
+Draws/removes the range rings and grid-cell shading. Rings and cells are plain absolutely-positioned `<div>`s appended to `#hud` (not PIXI), cheaper to move than restyling canvas graphics, and they render above the canvas via the HUD layer's stacking context. `createGridHighlights` scans the grid once for all configured rings, not once per ring. See the comment on that function before changing its loop structure back.
 
-### `CombatDistances`
-Core module class. Key responsibilities:
-- `registerSettings()` — registers `ranges` setting (object keyed by ring name, each with `distance`, `label`, `color`)
-- `toggleRings(token)` — draws or removes all rings for a token based on HUD button toggle state
-- `drawRings(token)` / `removeRings(token)` — PIXI canvas operations attached to the token's display hierarchy
-- `defaultRanges()` — returns 5 default rings: Close (2ft), Short (4ft), Medium (6ft), Long (8ft), Extreme (10ft)
+## token-events.js
+Token HUD button + `updateToken`/`deleteToken` hook handlers. Ring circles are repositioned via CSS on move; grid-shading cells are destroyed and rebuilt because they're anchored to world coordinates, not to the token.
 
-### `CombatDistancesConfig`
-Extends Foundry's `ApplicationV2` (v13 API). Renders `templates/config.html` for adding/removing/editing rings. `_prepareContext()` feeds current settings into the template; form submission updates `game.settings`.
+## settings.js / settings-panel.js
+`settings.js` registers the `ranges` and `gridShading` client settings and the `G` keybinding. `settings-panel.js` injects the ring-editing UI directly into core's own Settings Config app (via the `renderSettingsConfig` hook) as raw HTML strings. There is no separate config `Application`/template; don't reintroduce one without deleting this file's UI first.

@@ -22,8 +22,6 @@ class CombatDistances {
     }
 
     static initialize() {
-        loadTemplates([`modules/${this.ID}/templates/config.html`]);
-
         this.registerSettings();
         this.registerKeybindings();
 
