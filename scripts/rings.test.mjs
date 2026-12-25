@@ -1,7 +1,7 @@
 // Plain-node self-check, no framework, no Foundry runtime needed:
 //   node scripts/rings.test.mjs
 import assert from 'node:assert/strict';
-import { hexToRgba, pickBand, formatRingDistance } from './rings.js';
+import { hexToRgba, pickBand, formatRingDistance, toDisplayUnits } from './rings.js';
 
 // hexToRgba
 assert.equal(hexToRgba('#ff0000', 0.5), 'rgba(255, 0, 0, 0.5)');
@@ -34,5 +34,19 @@ assert.equal(formatRingDistance(2.5, 'ft', 'pt-BR'), '2,5 ft');
 assert.equal(formatRingDistance(10, 'm', 'en-US'), '10 m');
 assert.equal(formatRingDistance(10, '', 'en-US'), '10');
 assert.equal(formatRingDistance(10, undefined, 'en-US'), '10');
+
+// toDisplayUnits: converts between feet and meters, leaves everything else alone
+const label = (distance, scene, display) => {
+    const d = toDisplayUnits(distance, scene, display);
+    return formatRingDistance(d.distance, d.units, 'en-US');
+};
+assert.equal(label(10, 'ft', 'scene'), '10 ft');
+assert.equal(label(10, 'ft', 'm'), '3 m');
+assert.equal(label(5, 'Feet', 'm'), '1.5 m');
+assert.equal(label(1.5, 'm', 'ft'), '5 ft');
+assert.equal(label(9, 'm', 'ft'), '30 ft');
+assert.equal(label(10, 'm', 'm'), '10 m');
+assert.equal(label(3, 'km', 'ft'), '3 km');
+assert.equal(label(3, '', 'm'), '3');
 
 console.log('rings.test.mjs: all assertions passed');

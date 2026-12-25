@@ -64,5 +64,20 @@ export default {
             default: 'none',
             onChange: refreshActiveRings
         });
+
+        game.settings.register(this.ID, 'displayUnits', {
+            name: 'Distance Units',
+            hint: 'Units shown on the ring labels. Feet and meters are converted from the scene\'s units (5 ft = 1.5 m). Ring distances are still entered in scene units.',
+            scope: 'client',
+            config: true,
+            type: String,
+            choices: {
+                'scene': 'Scene units',
+                'ft': 'Feet (ft)',
+                'm': 'Meters (m)'
+            },
+            default: 'scene',
+            onChange: refreshActiveRings
+        });
     }
 };
